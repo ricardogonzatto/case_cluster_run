@@ -1,12 +1,12 @@
 import sys, os
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')))
 from numba import cuda
 import os, multiprocessing as mp
 #from src.E7  import E7
 from src.E7 import E7
 from src.E9  import E9
-from src.E8_fix_modes  import E8
-from src.E10_fix_modes import E10
+#from src.E8_fix_modes  import E8
+#from src.E10_fix_modes import E10
 import numpy as np
 import time
 
@@ -64,7 +64,7 @@ def run_topology(topology, LAx, LAy, L1y = 0.1, L2x = 0.1, L2z = 0.1, LBx = 0.1,
 
 #"/share/storage5/ricardogonzatto/cov_matrices_spaces/"
 #x_points = np.array([0.9, 1, 1.1, 1.2, 1.3])
-l_max_list = [25]
+l_max_list = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
 
 # ----------------------------------------------------------------- E7
 L_circle = 1
@@ -94,6 +94,8 @@ for l_max in l_max_list:
               l_range = np.array([[2,l_max]]), lp_range = np.array([[2,l_max]]))
     np.save(f'c_lmlpmp_tilted_E7_LA{a * L_circle:.2f}_LAy{L_Ay}_Ly{L_1y}_L2x{L_2x}_L2z{L_2z}_x=-0.1_0.35_0.0_lmax{l_max}', C_lmlpmp_tilted)
 
+
+"""
 # ----------------------------------------------------------------- E9
 L_circle = 1
 L_1y = 1.4
@@ -143,3 +145,4 @@ for l_max in l_max_list:
 #                  l_max = l_max, x0= np.array([-0.1, 0.34, 0.0], dtype=np.float64),
 #                  l_range = np.array([[2,l_max]]), lp_range = np.array([[2,l_max]]))
 #         np.save(f'fix_modes_c_lmlpmp_tilted_{topology}_LA{a * L_circle:.2f}_LAy{LAy}_LBx{LBx}_LBz{LBz}_LCy{LCy}_x=-0.1_0.34_0.0_lmax{l_max}', C_lmlpmp_tilted)
+"""

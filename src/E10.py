@@ -149,9 +149,6 @@ def get_list_of_k_phi_theta(k_max, k_min, LAx, LAy, LBx, LBz, LCy, x0):
     subspace1_interval = [0, cur_index]
 
     # 2 Subspace 
-    # Tensor modes: on k_y = 0 the stabilizer is M_A, which swaps helicity +-2, so there is one invariant
-    # mode for every n_x and n_z (the parity filters are the scalar rule). Each orbit {k, M_B k} is listed
-    # once (n_x >= 1) and evaluated with the generic (subspace 4) formula, see tilde_xi below.
     modes_N2 = [(n_x, 0, n_z) for n_x in range(1, n_x_max+1) for n_z in range(-n_z_max, n_z_max+1)]
 
     for (n_x, n_y, n_z) in modes_N2:
@@ -171,7 +168,6 @@ def get_list_of_k_phi_theta(k_max, k_min, LAx, LAy, LBx, LBz, LCy, x0):
         phi[cur_index] = phi_null
         theta[cur_index] = theta_null
 
-        # generic phases (as in subspace 4), times 1/sqrt(2): the orbit has half the points of a generic one
         tilde_xi[cur_index, 0] = np.exp(-1j * k_vec @ x0) / np.sqrt(2)
         tilde_xi[cur_index, 1] = np.exp(1j * k_vec @ (T_A - (M_A @ x0))) / np.sqrt(2)
         tilde_xi[cur_index, 2] = np.exp(1j * k_vec @ (T_B - (M_B @ x0))) / np.sqrt(2)
@@ -179,11 +175,10 @@ def get_list_of_k_phi_theta(k_max, k_min, LAx, LAy, LBx, LBz, LCy, x0):
 
         cur_index += 1
 
-    subspace2_interval = [subspace1_interval[1], subspace1_interval[1]]   # empty: N2 modes are computed in the subspace 4 loop
+    subspace2_interval = [subspace1_interval[1], subspace1_interval[1]] 
 
     # 3 Subspace 
-    # Tensor modes: on k_x = 0 the stabilizer is M_B (one invariant mode for every n_y, n_z).
-    # Each orbit {k, M_A k} is listed once (n_y >= 1) and evaluated with the generic (subspace 4) formula.
+
     modes_N3 = [(0, n_y, n_z) for n_y in range(1, n_y_max+1) for n_z in range(-n_z_max, n_z_max+1)]
 
     for (n_x, n_y, n_z) in modes_N3:
@@ -203,7 +198,7 @@ def get_list_of_k_phi_theta(k_max, k_min, LAx, LAy, LBx, LBz, LCy, x0):
         phi[cur_index] = phi_null
         theta[cur_index] = theta_null
 
-        # generic phases (as in subspace 4), times 1/sqrt(2): the orbit has half the points of a generic one
+  
         tilde_xi[cur_index, 0] = np.exp(-1j * k_vec @ x0) / np.sqrt(2)
         tilde_xi[cur_index, 1] = np.exp(1j * k_vec @ (T_A - (M_A @ x0))) / np.sqrt(2)
         tilde_xi[cur_index, 2] = np.exp(1j * k_vec @ (T_B - (M_B @ x0))) / np.sqrt(2)
@@ -211,7 +206,7 @@ def get_list_of_k_phi_theta(k_max, k_min, LAx, LAy, LBx, LBz, LCy, x0):
 
         cur_index += 1
 
-    subspace3_interval = [subspace1_interval[1], subspace1_interval[1]]   # empty: N3 modes are computed in the subspace 4 loop
+    subspace3_interval = [subspace1_interval[1], subspace1_interval[1]]  
 
     # 4 Subspace
     modes_N4 = [(n_x, n_y, n_z) for n_x in range(1, n_x_max+1) for n_y in range(1, n_y_max+1) for n_z in range(-n_z_max, n_z_max+1)]
