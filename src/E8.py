@@ -15,7 +15,7 @@ class E8(Topology):
     self.LCy = param['LCy'] * L_LSS
     self.x0 = param['x0'] * L_LSS
  
-    self.V = 4 * self.LAx * self.LBz * self.LCy
+    self.V = 2 * self.LAx * self.LBz * self.LCy
     self.l_max = param['l_max']
     self.l_min = param['l_min']
 
